@@ -21,7 +21,7 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Wireport
-        CFBundleShortVersionString: "0.1.0"
+        CFBundleShortVersionString: "1.0.0"
         CFBundleVersion: "1"
         LSApplicationCategoryType: public.app-category.developer-tools
         LSMinimumSystemVersion: "15.0"

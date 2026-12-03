@@ -52,7 +52,32 @@ O **Wireport** é um cliente HTTP nativo para Mac. Tem o visual calmo de um app 
 
 ## Instalação
 
-Ainda não há `.dmg` publicado. Por enquanto, compile a partir do código (abaixo).
+1. Baixe o `Wireport-<versão>.dmg` na página de [Releases](https://github.com/LucasrsRodrigues/wireport/releases/latest).
+2. Abra o `.dmg` e arraste o **Wireport** para **Aplicativos**.
+3. Na primeira vez, o macOS bloqueia a abertura (veja abaixo).
+
+Funciona em Macs com Apple Silicon e Intel.
+
+### Por que o macOS avisa na primeira vez
+
+O Wireport ainda não é assinado com um certificado Developer ID nem notarizado pela Apple (isso exige a conta paga do Apple Developer Program). O app é assinado localmente (“ad-hoc”), então o Gatekeeper mostra que não consegue verificá-lo. Para liberar:
+
+1. Abra o Wireport uma vez e feche o aviso.
+2. Vá em **Ajustes do Sistema → Privacidade e Segurança**, role até o aviso sobre o Wireport e clique em **Abrir Mesmo Assim**.
+
+Ou, pelo Terminal:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Wireport.app
+```
+
+Confira o arquivo baixado com o `.sha256` publicado junto:
+
+```bash
+shasum -a 256 -c Wireport-1.0.0.dmg.sha256
+```
+
+### Dados
 
 Os dados ficam em `~/Library/Application Support/Wireport` (JSON legível) e os valores secretos no Keychain, no serviço `app.wireport.secrets`.
 
@@ -73,6 +98,7 @@ swift run wire GET https://httpbin.org/get Accept:application/json
 swift run wire run colecao.postman_collection.json --env ambiente.json
 swift run Brand                   # ícone do app, banner e fundo do .dmg
 swift run Snapshots docs/images/screens   # telas em PNG (claro/escuro)
+scripts/release.sh                # dist/Wireport-<versão>.dmg universal + .sha256
 ```
 
 ## Estrutura
@@ -86,6 +112,7 @@ Sources/Scripting    scripts pm.* em JavaScriptCore
 Sources/DesignSystem tokens, componentes e marca (iguais ao Figma)
 Sources/AppUI        telas SwiftUI, Runner, busca rápida, ajustes
 Sources/wire         linha de comando
+scripts/release.sh   gera o .dmg da versão do project.yml
 ONDAS.md             o que já foi feito e o que falta
 ```
 
