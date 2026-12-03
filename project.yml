@@ -1,0 +1,48 @@
+# Gera Wireport.xcodeproj: xcodegen generate  (o .xcodeproj é gerado e não vai para o git)
+name: Wireport
+options:
+  bundleIdPrefix: app.wireport
+  deploymentTarget:
+    macOS: "15.0"
+  createIntermediateGroups: true
+packages:
+  WireportKit:
+    path: .
+targets:
+  Wireport:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+    dependencies:
+      - package: WireportKit
+        product: AppUI
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Wireport
+        CFBundleShortVersionString: "0.1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSMinimumSystemVersion: "15.0"
+        NSHumanReadableCopyright: "© 2026 Wireport"
+    settings:
+      base:
+        PRODUCT_NAME: Wireport
+        PRODUCT_BUNDLE_IDENTIFIER: app.wireport.mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_VERSION: "6.0"
+        ENABLE_HARDENED_RUNTIME: YES
+        # Sem conta de desenvolvedor: assinatura ad-hoc ("Sign to Run Locally"), como os outros apps port.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        DEAD_CODE_STRIPPING: YES
+schemes:
+  Wireport:
+    build:
+      targets:
+        Wireport: all
+    run:
+      config: Debug
